@@ -121,3 +121,42 @@ executable music-theory-exercises
       Exercises.Chords.Basic
       Exercises.Chords.FourWayClose
       Exercises.Progressions.FourWayClose
+
+library guitar-visualiser
+  import:         lang
+  hs-source-dirs: src/guitar-visualiser
+
+  exposed-modules:
+      Guitar.Fretboard
+
+  build-depends:
+      -- Internal dependencies
+    , musictheory
+
+  build-depends:
+      -- Inherited dependencies
+    , text
+
+  build-depends:
+      -- External dependencies
+    , diagrams-core     >= 1.5 && < 1.6.0
+    , diagrams-lib      >= 1.5 && < 1.6.0
+    , diagrams-contrib  >= 1.4 && < 1.5.0
+    , diagrams-svg      >= 1.4 && < 1.5.0
+
+executable guitar-visualiser-example
+  import:         lang
+  main-is:        src/guitar-visualiser/Main.hs
+
+  build-depends:
+      -- Internal dependencies
+    , guitar-visualiser
+
+  build-depends:
+      -- Inherited dependencies
+    , text
+
+  build-depends:
+      -- External dependencies
+    , diagrams-lib      >= 1.5 && < 1.6.0
+    , diagrams-svg      >= 1.4 && < 1.5.0
